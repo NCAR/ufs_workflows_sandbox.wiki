@@ -7,5 +7,6 @@ To complete these exercises, users must have an account on NOAA's Hera supercomp
 ## Obtaining the code
 The code for this exercise has been pre-built on Hera. Copy it to a directory in which you have write permission. Note: It is likely too large to place in your home/ directory.
 
-`cd /directory/with/write/permission/  
-cp -rp /scratch1/BMC/dtc-hwrf/Evan.Kalina/HAFS .`
+`cd /directory/with/write/permission/`  
+`cp -rp /scratch1/BMC/dtc-hwrf/Evan.Kalina/HAFS_noCROW .`
+`cd HAFS_noCROW`
