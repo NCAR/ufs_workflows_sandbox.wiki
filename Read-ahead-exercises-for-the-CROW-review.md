@@ -14,9 +14,9 @@ The code for this exercise has been precompiled on Hera. Regardless of whether C
 Copy the precompiled code to a directory in which you have write permission. Note: It is likely too large to place in your home/ directory.
 
 If you use the tcsh shell:  
-`setenv HOMEhafs /directory/with/write/permission/`  
+`setenv HOMEhafs /directory/with/write/permission/HAFS_noCROW`  
 If you use the bash shell:  
-`export HOMEhafs=/directory/with/write/permission/`  
+`export HOMEhafs=/directory/with/write/permission/HAFS_noCROW`  
 
 `cd $HOMEhafs`  
 `cp -rp /scratch1/BMC/dtc-hwrf/Evan.Kalina/HAFS_noCROW .`  
@@ -28,9 +28,9 @@ Enter the rocoto directory:
 Edit the cronjob_hafs_crowreview.sh script to define the experiment by setting:
 `
 Rocotohafs=$HOMEhafs/rocoto  
-YMDH=2019091600
-SID=09L
-CASEROOT=HISTORY
+YMDH=2019091600  
+SID=09L  
+CASEROOT=HISTORY  
 `
 These settings are passed to the run_hwrf.py script in the rocoto/ directory, which define the location of the XML ($Homehafs/rocoto), the cycle you wish to run (2019091600), the storm (09L), and that this is a retrospective run (HISTORY).
 
