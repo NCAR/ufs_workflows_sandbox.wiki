@@ -18,20 +18,22 @@ If you use the tcsh shell:
 If you use the bash shell:  
 `export HOMEhafs=/directory/with/write/permission/HAFS_noCROW`  
 
-`cd $HOMEhafs`  
-`cp -rp /scratch1/BMC/dtc-hwrf/Evan.Kalina/HAFS_noCROW .`  
-`cd HAFS_noCROW` 
+```
+cd $HOMEhafs  
+cp -rp /scratch1/BMC/dtc-hwrf/Evan.Kalina/HAFS_noCROW .  
+cd HAFS_noCROW  
+```
 
 ## Setting up the experiment
 Enter the rocoto directory:
 `cd rocoto`  
 Edit the cronjob_hafs_crowreview.sh script to define the experiment by setting:
-`
+```
 Rocotohafs=$HOMEhafs/rocoto  
 YMDH=2019091600  
 SID=09L  
 CASEROOT=HISTORY  
-`
+```
 These settings are passed to the run_hwrf.py script in the rocoto/ directory, which define the location of the XML ($Homehafs/rocoto), the cycle you wish to run (2019091600), the storm (09L), and that this is a retrospective run (HISTORY).
 
 Save your work and exit the script.
