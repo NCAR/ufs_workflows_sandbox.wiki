@@ -1,4 +1,4 @@
-# Exercise one
+# Exercise One
 If you haven't already, please complete the survey on the HWRF and HAFS workflows at this link by **April 20th**: https://forms.gle/AHND619iHdBqrL239
 
 While helpful, you do not need to have HWRF or HAFS experience to complete the survey. A general knowledge of workflows will be sufficient to provide valuable input. The feedback you submit will be used to evaluate whether CROW can fulfill the requirements set forth by the community, and to make other design decisions in HAFS.
@@ -8,7 +8,7 @@ To complete the next two exercises, users must have an account on NOAA's Hera su
 
 # Exercise Two: Running the existing HAFS configuration system (without CROW)
 ## Background information
-In this exercise, we will be running the HAFS launcher, which is the first job that is run for any HAFS experiment. The role of the launcher is to set up the initial directory structure for the experiment, parse the tropical cyclone position, intensity, and size from the "tcvitals" file for use by subsequent jobs, and to produce a file in the com/ directory called storm1.conf that summarizes the entire experiment configuration. The storm1.conf file will be read by the python scripts in the scripts/ directory to implement job-specific settings during subsequent steps in the workflow.
+In this exercise, we will be running the HAFS launcher, which is the first job that is run for any HAFS experiment. The role of the launcher is to set up the initial directory structure for the experiment, parse the tropical cyclone position, intensity, and size from the "tcvitals" file for use by subsequent jobs, and to produce a file in the com/ directory called storm1.conf that summarizes the entire experiment configuration. The storm1.conf file will be read by the python scripts in the scripts/ directory to implement job-specific settings during subsequent steps in the workflow. The launcher also outputs a file called holdvars.conf that is used by the ecFlow workflow manager in operations, but is not used by Rocoto.
 
 ## Logging in
 To log onto Hera, type:  
@@ -32,20 +32,41 @@ cd HAFS_noCROW
 ```
 
 ## Setting up the experiment
-Enter the rocoto directory:  
+First, enter the parm directory:  
+`cd parm`  
+
+Copy the Hera system configuration file template to a file called system.conf, which will be read by the HAFS launcher to define the properties of the system that HAFS is being run on and its directory structure:
+`cp -p system.conf.hera system.conf`
+
+Open system.conf in a text editor. In the [config] section of the file, set disk_project and cpu_account to a project that you can use to write to disk and to submit jobs to the batch system. You do not need to change the tape project, since we are only running the launcher.
+
+Next, edit the CDNOSCRUB, CDSAVE, and CDSCRUB entries, and set them to paths that contain your disk project. For example, if the disk project you specified in the [config] section is located in /scratch1/NCEPDEV/, you would modify the paths to read:
+
+```
+## Non-scrubbed directory for track files, etc.  Make sure you edit this.
+CDNOSCRUB=/scratch1/NCEPDEV/{disk_project}/noscrub/{ENV[USER]}/hafstrak
+## Save directory.  Make sure you edit this.
+CDSAVE=/scratch1/NCEPDEV/{disk_project}/save/{ENV[USER]}
+## Scrubbed directory for large work files.  Make sure you edit this.
+CDSCRUB=/scratch1/NCEPDEV/{disk_project}/scrub/{ENV[USER]}
+```
+
+There are several other *.conf files in the parm/ directory that describe detailed aspects of the experiment configuration, such as hafs_basic.conf and hafs.conf, but it is not necessary to modify those files in this exercise.
+
+Next, enter the rocoto directory:  
 `cd rocoto`  
 
-Edit the cronjob_hafs_crowreview.sh script to define the experiment:
-```
-Rocotohafs=$HOMEhafs/rocoto  
+Edit the cronjob_hafs_crowreview.sh script to define the case that will be run:
+``` 
 YMDH=2019091600  
-SID=09L  
-CASEROOT=HISTORY  
+STID=09L  
+CASE_ROOT=HISTORY 
+ROCOTOhafs=$HOMEhafs/rocoto  
 ```  
 
 Save your work and exit the script.  
 
-The settings in cronjob_hafs_crowreview.sh define the location of the rocoto directory ($Homehafs/rocoto), the cycle you wish to run (2019091600), the storm (09L), and that this is a retrospective run (HISTORY). The settings are passed as arguments to the run_hafs.py script in the rocoto/ directory. The run_hafs.py script combines the arguments with the settings in the UNIX-style configuration files in the parm/ directory, and uses them to populate the template XML in the rocoto/ directory called hafs_workflow.xml.in. The result will be a new XML file, X.xml, that the workflow manager (in this case Rocoto) uses to submit jobs to the batch system to advance the workflow.
+The settings in cronjob_hafs_crowreview.sh define the location of the rocoto directory ($HOMEhafs/rocoto), the cycle you wish to run (2019091600), the storm (09L), and that this is a retrospective run (HISTORY). The settings are passed as arguments to the run_hafs.py script in the rocoto/ directory. The run_hafs.py script combines the arguments with the settings in the UNIX-style configuration files in the parm/ directory, and uses them to populate the template XML in the rocoto/ directory called hafs_workflow.xml.in. The result will be a new XML file, hafs-HAFS_noCROW-09L-2019091600.xml, that the workflow manager (in this case Rocoto) uses to submit jobs to the batch system to advance the workflow.
 
 ## Running the HAFS launcher
 Load the Rocoto workflow manager:
