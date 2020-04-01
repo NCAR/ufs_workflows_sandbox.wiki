@@ -1,5 +1,10 @@
+# Exercise one
+If you haven't already, please complete the survey on the HWRF and HAFS workflows at this link by **April 20th**: https://forms.gle/AHND619iHdBqrL239
+
+While helpful, you do not need to have HWRF or HAFS experience to complete the survey. A general knowledge of workflows will be sufficient to provide valuable input. The feedback you submit will be used to evaluate whether CROW can fulfill the requirements set forth by the community, and to make other design decisions in HAFS.
+
 # Prerequisites
-To complete these exercises, users must have an account on NOAA's Hera supercomputer. You will also need a project on Hera that you can use to submit small serial jobs to the batch nodes and to write a small amount of information to disk (approximately XMB total). You will not need to run the end-to-end HAFS workflow in these exercises, since CROW is only used during the first job in the workflow.
+To complete the next two exercises, users must have an account on NOAA's Hera supercomputer. You will also need a project on Hera that you can use to submit small serial jobs to the batch nodes and to write a small amount of information to disk (approximately XMB total). You will not need to run the end-to-end HAFS workflow in these exercises, since CROW is only used to configure the workflow, which is accomplished by the first job in an end-to-end HAFS run.
 
 # Running the existing HAFS configuration system (without CROW)
 ## Background information
