@@ -35,7 +35,7 @@ cd HAFS_noCROW
 First, enter the parm directory:  
 `cd parm`  
 
-Copy the Hera system configuration file template to a file called system.conf, which will be read by the HAFS launcher to define the properties of the system that HAFS is being run on and its directory structure:
+Copy the Hera system configuration file template to a file called system.conf, which will be read by the HAFS launcher to define the properties of the system that HAFS is being run on and its directory structure:  
 `cp -p system.conf.hera system.conf`
 
 Open system.conf in a text editor. In the [config] section of the file, set disk_project and cpu_account to a project that you can use to write to disk and to submit jobs to the batch system. You do not need to change the tape project, since we are only running the launcher.
@@ -81,3 +81,30 @@ You will see a number of configuration settings and other output printed to the 
 -Launch log  
 -storm1.conf, particularly sections like [gsi_d02], defining a namelist for a component.  
 -XML, compare template and actual XML
+
+# Exercise Three: Running the HAFS configuration system with CROW
+## Background Information
+In this exercise, we will repeat the previous exercise of setting up and running the HAFS launcher, but this time we will run the CROW-based launcher. In general, the steps to set up the experiment will be the same, but the look and feel of the configuration files will be different, because CROW uses a CROW-specific form of Yet Another Markup Language (YAML) configuration files instead of INI configuration files.  
+
+Start by copying the CROW-driven version of HAFS to a directory in which you have write permission.
+
+If you use the tcsh shell:  
+`setenv HOMEhafs /directory/with/write/permission/HAFS_CROW`  
+If you use the bash shell:  
+`export HOMEhafs=/directory/with/write/permission/HAFS_CROW`  
+
+```
+cd $HOMEhafs  
+cp -rp /scratch1/BMC/dtc-hwrf/Evan.Kalina/HAFS_CROW .  
+cd HAFS_CROW  
+```
+
+Now, similar to the previous exercise, enter the parm/ directory and copy the system configuration template to a new file. In the CROW-driven HAFS, the template for Hera is called system.yaml.hera, and it should be copied to a file called system.yaml.  
+
+Next, open system.yaml and set your disk/CPU project and define a directory structure for the experiment for which you have write permission. Notice that the format of this file is markedly different from the previous exercise. It is written in CROW-YAML, rather than INI format. As an example, consider the CDNOSCRUB entry:  
+
+`CDNOSCRUB: !uexpand "/scratch1/NCEPDEV/{all.disk_project}/noscrub/{tools.env('USER')}/hafstrak"`  
+
+Sam, can you help us explain this command?  
+
+Save your changes to system.yaml and change directories to ../rocoto. Repeat the process of defining the experiment by editing the cronjob_hafs_crowreview.sh script, which is similar in format to the script in the previous exercise. Then save the script and run it.  
