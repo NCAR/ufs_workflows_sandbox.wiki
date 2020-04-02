@@ -95,6 +95,8 @@ Next, open system.yaml and set your disk/CPU project and define a directory stru
 
 `CDNOSCRUB: !uexpand "/scratch1/NCEPDEV/{all.disk_project}/noscrub/{tools.env('USER')}/hafstrak"`  
 
-Sam, can you help us explain this command?  
+The "Key: Value" statement is typical of all YAML configuration files. However, the !uexpand command is unique to the implementation of YAML in CROW. The family of !expand commands performs string expansion. A !uexpand expands the string but does not cache the result. That way, if you change any variables and access the !uexpand again, it will recalculate based on the new values.  
+
+Variables without a prefix are taken from the local scope, so "env" will look for an "env" variable in the local scope. The "tools" and "all" are special global variables. The "tools" symbol refers to crow.config.tools.CONFIG_TOOLS. There, the getenv function accesses os.environ and returns the variable. The "all" symbol searches several scopes for a variable, including the "config," "dir," "exe," "cyc," "task," and "more" sections of the YAML configuration files.  
 
 Save your changes to system.yaml and change directories to ../rocoto. Repeat the process of defining the experiment by editing the cronjob_hafs_crowreview.sh script, which is similar in format to the script in the previous exercise. Then save the script and run it.  
