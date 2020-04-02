@@ -20,13 +20,8 @@ The code for this exercise has been precompiled on Hera. Regardless of whether C
 
 Copy the precompiled code to a directory in which you have write permission. It is likely too large to place in your home/ directory, so putting it in your project space on one of the scratch filesystems is best.
 
-If you use the tcsh shell:  
-`setenv HOMEhafs /directory/with/write/permission/HAFS_noCROW`  
-If you use the bash shell:  
-`export HOMEhafs=/directory/with/write/permission/HAFS_noCROW`  
-
 ```
-cd $HOMEhafs  
+cd /directory/with/write/permission/  
 cp -rp /scratch1/BMC/dtc-hwrf/Evan.Kalina/HAFS_noCROW .  
 cd HAFS_noCROW  
 ```
@@ -61,12 +56,12 @@ Edit the cronjob_hafs_crowreview.sh script to define the case that will be run:
 YMDH=2019091600  
 STID=09L  
 CASE_ROOT=HISTORY 
-ROCOTOhafs=$HOMEhafs/rocoto  
+ROCOTOhafs=/directory/with/write/permission/HAFS_noCROW/rocoto  
 ```  
 
 Save your work and exit the script.  
 
-The settings in cronjob_hafs_crowreview.sh define the location of the rocoto directory ($HOMEhafs/rocoto), the cycle you wish to run (2019091600), the storm (09L), and that this is a retrospective run (HISTORY). The settings are passed as arguments to the run_hafs.py script in the rocoto/ directory. The run_hafs.py script combines the arguments with the settings in the UNIX-style configuration files in the parm/ directory, and uses them to populate the template XML in the rocoto/ directory called hafs_workflow.xml.in. The result will be a new XML file, hafs-HAFS_noCROW-09L-2019091600.xml, that the workflow manager (in this case Rocoto) uses to submit jobs to the batch system to advance the workflow.
+The settings in cronjob_hafs_crowreview.sh define the location of the rocoto directory (/directory/with/write/permission/HAFS_noCROW/rocoto), the cycle you wish to run (2019091600), the storm (09L), and that this is a retrospective run (HISTORY). The settings are passed as arguments to the run_hafs.py script in the rocoto/ directory. The run_hafs.py script combines the arguments with the settings in the UNIX-style configuration files in the parm/ directory, and uses them to populate the template XML in the rocoto/ directory called hafs_workflow.xml.in. The result will be a new XML file, hafs-HAFS_noCROW-09L-2019091600.xml, which the workflow manager (in this case Rocoto) uses to submit jobs to the batch system to advance the workflow.
 
 ## Running the HAFS launcher
 Load the Rocoto workflow manager:
@@ -88,13 +83,8 @@ In this exercise, we will repeat the previous exercise of setting up and running
 
 Start by copying the CROW-driven version of HAFS to a directory in which you have write permission.
 
-If you use the tcsh shell:  
-`setenv HOMEhafs /directory/with/write/permission/HAFS_CROW`  
-If you use the bash shell:  
-`export HOMEhafs=/directory/with/write/permission/HAFS_CROW`  
-
 ```
-cd $HOMEhafs  
+cd /directory/with/write/permission/  
 cp -rp /scratch1/BMC/dtc-hwrf/Evan.Kalina/HAFS_CROW .  
 cd HAFS_CROW  
 ```
