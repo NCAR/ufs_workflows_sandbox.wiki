@@ -1,3 +1,5 @@
+Performing these exercises will help us obtain valuable feedback on the design of the HAFS workflow (Exercise 1) and will help you become familiar with the existing HAFS launcher (Exercise 2) and the CROW-driven HAFS launcher (Exercise 3) prior to the review.  
+
 # Exercise One
 If you haven't already, please complete the survey on the HWRF and HAFS workflows at this link by **April 20th**: https://forms.gle/AHND619iHdBqrL239
 
