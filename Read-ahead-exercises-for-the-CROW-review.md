@@ -53,7 +53,7 @@ There are several other *.conf files in the parm/ directory that describe detail
 Next, enter the rocoto directory:  
 `cd rocoto`  
 
-Edit the cronjob_hafs_crowreview.sh script to define the case that will be run:
+Edit the hafs_crow_review.sh script to define the case that will be run:
 ``` 
 YMDH=2019091600  
 STID=09L  
@@ -63,14 +63,14 @@ ROCOTOhafs=/directory/with/write/permission/HAFS_noCROW/rocoto
 
 Save your work and exit the script.  
 
-The settings in cronjob_hafs_crowreview.sh define the location of the rocoto directory (/directory/with/write/permission/HAFS_noCROW/rocoto), the cycle you wish to run (2019091600), the storm (09L), and that this is a retrospective run (HISTORY). The settings are passed as arguments to the run_hafs.py script in the rocoto/ directory. The run_hafs.py script combines the arguments with the settings in the UNIX-style configuration files in the parm/ directory, and uses them to populate the template XML in the rocoto/ directory called hafs_workflow.xml.in. The result will be a new XML file, hafs-HAFS_noCROW-09L-2019091600.xml, which the workflow manager (in this case Rocoto) uses to submit jobs to the batch system to advance the workflow.
+The settings in hafs_crow_review.sh define the location of the rocoto directory (/directory/with/write/permission/HAFS_noCROW/rocoto), the cycle you wish to run (2019091600), the storm (09L), and that this is a retrospective run (HISTORY). The settings are passed as arguments to the run_hafs.py script in the rocoto/ directory. The run_hafs.py script combines the arguments with the settings in the UNIX-style configuration files in the parm/ directory, and uses them to populate the template XML in the rocoto/ directory called hafs_workflow.xml.in. The result will be a new XML file, hafs-HAFS_noCROW-09L-2019091600.xml, which the workflow manager (in this case Rocoto) uses to submit jobs to the batch system to advance the workflow.
 
 ## Running the HAFS launcher
 Load the Rocoto workflow manager:
 `module load rocoto/1.3.1`  
 
 Run the script:  
-`./cronjob_hafs_crowreview.sh`  
+`./hafs_crow_review.sh`  
 
 You will see a number of configuration settings and other output printed to the screen once the run_hafs.py script is called. After this script runs, the launch job is submitted to the batch node. It should only take a minute or less for this job to complete.
 
@@ -103,4 +103,4 @@ The "Key: Value" statement is typical of all YAML configuration files. However, 
 
 Variables without a prefix are taken from the local scope, so "env" will look for an "env" variable in the local scope. The "tools" and "all" are special global variables. The "tools" symbol refers to crow.config.tools.CONFIG_TOOLS. There, the getenv function accesses os.environ and returns the variable. The "all" symbol searches several scopes for a variable, including the "config," "dir," "exe," "cyc," "task," and "more" sections of the YAML configuration files.  
 
-Save your changes to system.yaml and change directories to ../rocoto. Repeat the process of defining the experiment by editing the cronjob_hafs_crowreview.sh script, which is similar in format to the script in the previous exercise. Then save the script and run it.  
+Save your changes to system.yaml and change directories to ../rocoto. Repeat the process of defining the experiment by editing the hafs_crow_review.sh script, which is similar in format to the script in the previous exercise. Then save the script and run it.  
