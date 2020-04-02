@@ -37,7 +37,7 @@ Copy the Hera system configuration file template to a file called system.conf, w
 
 Open system.conf in a text editor. In the [config] section of the file, set disk_project and cpu_account to a project that you can use to write to disk and to submit jobs to the batch system. You do not need to change the tape project, since we are only running the launcher.
 
-Next, edit the CDNOSCRUB, CDSAVE, and CDSCRUB entries, and set them to paths that contain your disk project. For example, if the disk project you specified in the [config] section is located in /scratch1/NCEPDEV/, you would modify the paths to read:
+Next, edit the CDNOSCRUB, CDSAVE, and CDSCRUB entries in the [dir] section, and set them to paths that contain your disk project. For example, if the disk project you specified in the [config] section is located in /scratch1/NCEPDEV/, you would modify the paths to read:
 
 ```
 ## Non-scrubbed directory for track files, etc.  Make sure you edit this.
