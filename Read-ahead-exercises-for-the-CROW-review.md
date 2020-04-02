@@ -93,7 +93,9 @@ Now, similar to the previous exercise, enter the parm/ directory and copy the sy
 
 Next, open system.yaml and set your disk/CPU project and define a directory structure for the experiment for which you have write permission. Notice that the format of this file is markedly different from the previous exercise. It is written in CROW-YAML, rather than INI format. As an example, consider the CDNOSCRUB entry:  
 
-`CDNOSCRUB: !uexpand "/scratch1/NCEPDEV/{all.disk_project}/noscrub/{tools.env('USER')}/hafstrak"`  
+```
+CDNOSCRUB: !uexpand "/scratch1/NCEPDEV/{all.disk_project}/noscrub/{tools.env('USER')}/hafstrak"   
+```
 
 The "Key: Value" statement is typical of all YAML configuration files. However, the !uexpand command is unique to the implementation of YAML in CROW. The family of !expand commands performs string expansion. A !uexpand expands the string but does not cache the result. That way, if you change any variables and access the !uexpand again, it will recalculate based on the new values.  
 
