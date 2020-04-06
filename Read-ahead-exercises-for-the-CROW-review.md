@@ -48,6 +48,8 @@ CDSAVE=/scratch1/NCEPDEV/{disk_project}/save/{ENV[USER]}
 CDSCRUB=/scratch1/NCEPDEV/{disk_project}/scrub/{ENV[USER]}
 ```
 
+For disk projects not under the NCEPDEV/ portfolio, the noscrub/ and scrub/ directories should follow the {ENV[USER]} directory in the CDNOSCRUB and CDSCRUB paths, respectively. In addition, you should remove the save/ directory from the CDSAVE path entirely.
+
 There are several other *.conf files in the parm/ directory that describe detailed aspects of the experiment configuration, such as hafs_basic.conf and hafs.conf, but it is not necessary to modify those files in this exercise.
 
 Next, enter the rocoto directory:  
