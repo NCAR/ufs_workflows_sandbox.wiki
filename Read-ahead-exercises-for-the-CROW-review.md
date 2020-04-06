@@ -74,7 +74,7 @@ Load the Rocoto workflow manager:
 Run the script:  
 `./hafs_crow_review.sh`  
 
-You will see a number of configuration settings and other output printed to the screen once the run_hafs.py script is called. Some of this output is a result of "sanity checks" that the run_hafs.py script performs to make sure that the directory structure you specified in parm/system.conf is valid and that a "tcvitals" record exists for the storm and cycle that you specified in hafs_crow_review.sh. After the run_hafs.py script exits, the launch job is submitted to the batch node. It should only take a minute or less for this job to complete.
+You will see a number of configuration settings and other output printed to the screen once the run_hafs.py script is called. Some of this output is a result of "sanity checks" that the run_hafs.py script performs to make sure that the directory structure you specified in parm/system.conf is valid and that a "tcvitals" record exists for the storm and cycle that you specified in hafs_crow_review.sh. After the run_hafs.py script exits, the launch job is submitted to the batch node. It should only take a minute or two for this job to complete.
 
 ## Examine the output
 -Launch log  
