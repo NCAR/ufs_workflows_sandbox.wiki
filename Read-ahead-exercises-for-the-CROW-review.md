@@ -51,7 +51,7 @@ CDSCRUB=/scratch1/NCEPDEV/{disk_project}/scrub/{ENV[USER]}
 There are several other *.conf files in the parm/ directory that describe detailed aspects of the experiment configuration, such as hafs_basic.conf and hafs.conf, but it is not necessary to modify those files in this exercise.
 
 Next, enter the rocoto directory:  
-`cd rocoto`  
+`cd ../rocoto`  
 
 Edit the hafs_crow_review.sh script to define the case that will be run:
 ``` 
