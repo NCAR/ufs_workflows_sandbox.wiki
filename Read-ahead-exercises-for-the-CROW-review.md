@@ -92,7 +92,7 @@ Open the storm1.conf file in a text editor. The file contains settings pertainin
 
 ### Experiment XML file
 
-Return to the rocoto/ directory contained within the HAFS code. Consider the template XML file, hafs_workflow.xml.in. The launcher uses the configuration settings from parm/*.conf and any settings included in runhafs_wrapper to replace the variables in hafs_workflow.xml.in with the actual values. The resulting XML file, hafs-HAFS_noCROW-09L-2019091600.xml, is used by rocoto to advance the workflow. It is useful to perform either a simple diff between the template and the final XML or an xxdiff (remember to load the xxdiff module first). Notice, for instance, how the RUN_GSI variable from the template gets replaced with the value from parm/hafs_basic.conf:  
+Return to the rocoto/ directory contained within the HAFS code. Consider the template XML file, hafs_workflow.xml.in. The launcher uses the configuration settings from parm/*.conf and any settings included in hafs_crow_review.sh to replace the variables in hafs_workflow.xml.in with the actual values. The resulting XML file, hafs-HAFS_noCROW-09L-2019091600.xml, is used by rocoto to advance the workflow. It is useful to perform either a simple diff between the template and the final XML or an xxdiff (remember to load the xxdiff module first). Notice, for instance, how the RUN_GSI variable from the template gets replaced with the value from parm/hafs_basic.conf:  
 
 ```
 -  <!ENTITY RUN_GSI "@[RUN_GSI]">  
