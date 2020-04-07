@@ -77,20 +77,20 @@ Run the script:
 You will see a number of configuration settings and other output printed to the screen once the run_hafs.py script is called. Some of this output is a result of "sanity checks" that the run_hafs.py script performs to make sure that the directory structure you specified in parm/system.conf is valid and that a "tcvitals" record exists for the storm and cycle that you specified in hafs_crow_review.sh. After the run_hafs.py script exits, the launch job is submitted to the batch node. It should only take a minute or two for this job to complete.
 
 ## Examine the output
-# Log file output from the launch job
+### Log file output from the launch job
 In the CDSCRUB directory that you defined in parm/system.conf, you'll see subdirectories for 2019091600/09L. Once the launch job starts running, a log file called hafs_launch.log will be written to the 09L subdirectory. Open this file in a text editor.  
 
 A majority of the output consists of the environment settings on the compute node that ran the job, which can be useful for troubleshooting environment problems. In general, the run environment consists of a combination of settings from your startup file (e.g., ~/.cshrc or ~/.bashrc), settings you enter on the command line, environment variables set by the HAFS scripting system (e.g., ush/hafs/launcher.py), and environment variables set by the ush/rocoto_pre_job.sh script that runs before each job in the workflow. The purpose of the rocoto_pre_job.sh script is to establish and maintain a consistent environment through the duration of the workflow execution. It contains logic to auto-detect whether the code is running on a RDHPCS machine like Jet or Hera or a generic Linux machine so that it can enforce some machine-specific settings.
 
 The remainder of the log file consists of output from setting up the directory structure and experiment configuration specified in parm/*.conf and from parsing the "tcvitals" file to find the record associated with this cycle of this storm (i.e., 2019091600 09L). The final vitals record for this experiment is written to the tmpvit file in the same directory as hafs_launch.log.
 
-# storm1.conf file
+### storm1.conf file
 
 The storm1.conf file is a master configuration file that is written by the launcher to ${CDSCRUB}/com/2019091600/09L. You can think of the storm1.conf file as a concatenation of four configuration files from the parm/ directory: system.conf, hafs_basic.conf, hafs.conf, and hafs_input.conf. Any settings passed to the run_hafs.py script in the rocoto/runhafs_wrapper will take precedence over the settings in the configuration files. All of the scripts under ush/ read from the storm1.conf file, rather than referring back to the individual configuration files under parm/.
 
 Open the storm1.conf file in a text editor. The file contains settings pertaining to the directory structure, experiment configuration, and even component-level namelists. One example of a component-level namelist is the [forecast] section, which is used by the scripts to prepare the input.nml file that contains the namelist for the UFS atmosphere.
 
-# Experiment XML file
+### Experiment XML file
 
 Return to the rocoto/ directory contained within the HAFS code. Consider the template XML file, hafs_workflow.xml.in. The launcher uses the configuration settings from parm/*.conf and any settings included in runhafs_wrapper to replace the variables in hafs_workflow.xml.in with the actual values. The resulting XML file, hafs-HAFS_noCROW-09L-2019091600.xml, is used by rocoto to advance the workflow. It is useful to perform either a simple diff between the template and the final XML or an xxdiff (remember to load the xxdiff module first). Notice, for instance, how the RUN_GSI variable from the template gets replaced with the value from parm/hafs_basic.conf:  
 
