@@ -1,4 +1,4 @@
-Performing these exercises will help us obtain valuable feedback on the design of the HAFS workflow (Exercise 1) and will help you become familiar with the existing HAFS launcher (Exercise 2) and the CROW-driven HAFS launcher (Exercise 3) prior to the review.  
+Performing these exercises will help us obtain valuable feedback that will be used to make design decisions in the HAFS workflow (Exercise 1) and will help you become familiar with the existing HAFS launcher (Exercise 2) and the CROW-driven HAFS launcher (Exercise 3) prior to the review.  
 
 # Exercise One
 If you haven't already, please complete the survey on the HWRF and HAFS workflows at this link by **April 20th**: https://forms.gle/AHND619iHdBqrL239
@@ -99,8 +99,8 @@ Return to the rocoto/ directory contained within the HAFS code. Consider the tem
 +  <!ENTITY RUN_GSI "NO">
 ```
 
-# Exercise Three: Running the HAFS configuration system with CROW
-## Background Information
+# Exercise Three: Running the HAFS configuration system with CROW  
+
 In this exercise, we will repeat the previous exercise of setting up and running the HAFS launcher, but this time we will run the CROW-based launcher. In general, the steps to set up the experiment will be the same, but the look and feel of the configuration files will be different, because CROW uses a CROW-specific form of Yet Another Markup Language (YAML) configuration files instead of INI configuration files.  
 
 Start by copying the CROW-driven version of HAFS to a directory in which you have write permission.
@@ -123,4 +123,6 @@ The "Key: Value" statement is typical of all YAML configuration files. However, 
 
 Variables without a prefix are taken from the local scope, so "env" will look for an "env" variable in the local scope. The "tools" and "all" are special global variables. The "tools" symbol refers to crow.config.tools.CONFIG_TOOLS. There, the getenv function accesses os.environ and returns the variable. The "all" symbol searches several scopes for a variable, including the "config," "dir," "exe," "cyc," "task," and "more" sections of the YAML configuration files.  
 
-Save your changes to system.yaml and change directories to ../rocoto. Repeat the process of defining the experiment by editing the hafs_crow_review.sh script, which is similar in format to the script in the previous exercise. Then save the script and run it.  
+Save your changes to system.yaml and change directories to ../rocoto. Repeat the process of defining the experiment by editing the hafs_crow_review.sh script, which is similar in content to the script in the previous exercise. Then save the script and run it.  
+
+The same exercises to view the output from the launch job can now be repeated. The storm1.conf file is now called storm1.yaml, and its formatting is more complex due to the use of CROW string expansion (e.g., !uexpand) and other commands. The other outputs are substantially similar.
