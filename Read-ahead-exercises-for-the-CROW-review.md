@@ -6,13 +6,15 @@ If you haven't already, please complete the survey on the HWRF and HAFS workflow
 While helpful, you do not need to have HWRF or HAFS experience to complete the survey. A general knowledge of workflows will be sufficient to provide valuable input. The feedback you submit will be used to evaluate whether CROW can fulfill the requirements set forth by the community, and to make other design decisions in HAFS.
 
 # Exercises Two and Three Prerequisites
-To complete the next two exercises, users must have an account on NOAA's Hera supercomputer. You will also need a project on Hera that you can use to submit small serial jobs to the batch nodes and to write a small amount of data to disk (approximately 15 GB total). You will not need to run the end-to-end HAFS workflow in these exercises, since CROW is only used to configure the workflow, which is accomplished by the first job in an end-to-end HAFS run. A flow chart of the full HAFS workflow is shown below (courtesy Bin Liu, IMSG at EMC):
-
-[[images/hafs_workflow_small.png]]
+To complete the next two exercises, users must have an account on NOAA's Hera supercomputer. You will also need a project on Hera that you can use to submit small serial jobs to the batch nodes and to write a small amount of data to disk (approximately 15 GB total). You will not need to run the end-to-end HAFS workflow in these exercises, since CROW is only used to configure the workflow, which is accomplished by the first job in an end-to-end HAFS run.
 
 # Exercise Two: Running the existing HAFS configuration system (without CROW)
 ## Background information
-In this exercise, we will be running the HAFS launcher, which is the first job that is run for any HAFS experiment. The role of the launcher is to set up the initial directory structure for the experiment, parse the tropical cyclone position, intensity, and size from the "tcvitals" file for use by subsequent jobs, and to produce a file in the com/ directory called storm1.conf that summarizes the entire experiment configuration. The storm1.conf file will be read by the python scripts in the scripts/ directory to implement job-specific settings during subsequent steps in the workflow. The launcher also outputs a file called holdvars.conf that is used by the ecFlow workflow manager in operations, but is not used by Rocoto.
+In this exercise, we will be running the HAFS launcher, which is the first job that is run for any HAFS experiment. A flow chart of the full HAFS workflow is shown below (courtesy Bin Liu, IMSG at EMC):
+
+[[images/hafs_workflow_small.png]]
+
+The role of the launcher is to set up the initial directory structure for the experiment, parse the tropical cyclone position, intensity, and size from the "tcvitals" file for use by subsequent jobs, and to produce a file in the com/ directory called storm1.conf that summarizes the entire experiment configuration. The storm1.conf file will be read by the python scripts in the scripts/ directory to implement job-specific settings during subsequent steps in the workflow. The launcher also outputs a file called holdvars.conf that is used by the ecFlow workflow manager in operations, but is not used by Rocoto.
 
 ## Logging in
 To log onto Hera, type:  
