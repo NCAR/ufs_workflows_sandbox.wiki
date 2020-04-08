@@ -1,4 +1,4 @@
-Performing these exercises will help us obtain valuable feedback that will be used to make design decisions in the HAFS workflow (Exercise 1) and will help you become familiar with the existing HAFS launcher (Exercise 2) and the CROW-driven HAFS launcher (Exercise 3) prior to the review.  
+Performing these exercises will help us obtain valuable feedback that will be used to make design decisions for the HAFS workflow (Exercise 1) and will help you become familiar with the existing HAFS launcher (Exercise 2) and the CROW-driven HAFS launcher (Exercise 3) prior to the review.  
 
 # Exercise One
 If you haven't already, please complete the survey on the HWRF and HAFS workflows at this link by **April 20th**: https://forms.gle/AHND619iHdBqrL239
@@ -6,7 +6,9 @@ If you haven't already, please complete the survey on the HWRF and HAFS workflow
 While helpful, you do not need to have HWRF or HAFS experience to complete the survey. A general knowledge of workflows will be sufficient to provide valuable input. The feedback you submit will be used to evaluate whether CROW can fulfill the requirements set forth by the community, and to make other design decisions in HAFS.
 
 # Exercises Two and Three Prerequisites
-To complete the next two exercises, users must have an account on NOAA's Hera supercomputer. You will also need a project on Hera that you can use to submit small serial jobs to the batch nodes and to write a small amount of data to disk (approximately 15 GB total). You will not need to run the end-to-end HAFS workflow in these exercises, since CROW is only used to configure the workflow, which is accomplished by the first job in an end-to-end HAFS run.
+To complete the next two exercises, users must have an account on NOAA's Hera supercomputer. You will also need a project on Hera that you can use to submit small serial jobs to the batch nodes and to write a small amount of data to disk (approximately 15 GB total). You will not need to run the end-to-end HAFS workflow in these exercises, since CROW is only used to configure the workflow, which is accomplished by the first job in an end-to-end HAFS run. A flow chart of the full HAFS workflow is shown below (courtesy Bin Liu, IMSG at EMC):
+
+
 
 # Exercise Two: Running the existing HAFS configuration system (without CROW)
 ## Background information
