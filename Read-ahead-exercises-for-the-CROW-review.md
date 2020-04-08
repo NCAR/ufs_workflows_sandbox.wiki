@@ -8,7 +8,7 @@ While helpful, you do not need to have HWRF or HAFS experience to complete the s
 # Exercises Two and Three Prerequisites
 To complete the next two exercises, users must have an account on NOAA's Hera supercomputer. You will also need a project on Hera that you can use to submit small serial jobs to the batch nodes and to write a small amount of data to disk (approximately 15 GB total). You will not need to run the end-to-end HAFS workflow in these exercises, since CROW is only used to configure the workflow, which is accomplished by the first job in an end-to-end HAFS run. A flow chart of the full HAFS workflow is shown below (courtesy Bin Liu, IMSG at EMC):
 
-
+[[images/hafs_workflow.png]]
 
 # Exercise Two: Running the existing HAFS configuration system (without CROW)
 ## Background information
