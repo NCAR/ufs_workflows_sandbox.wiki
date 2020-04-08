@@ -10,21 +10,21 @@ To complete the next two exercises, users must have an account on NOAA's Hera su
 
 # Exercise Two: Running the existing HAFS configuration system (without CROW)
 ## Background information
-In this exercise, we will be running the HAFS launcher, which is the first job that is run for any HAFS experiment. A flow chart of the full HAFS workflow is shown below (courtesy Bin Liu, IMSG at EMC):
+In this exercise, we will be running the HAFS launcher, which is the first job that is run for any HAFS experiment. A flow chart of the current HAFS workflow is shown below (courtesy Bin Liu, IMSG at EMC):
 
 [[images/hafs_workflow_small.png]]
 
-The role of the launcher is to set up the initial directory structure for the experiment, parse the tropical cyclone position, intensity, and size from the "tcvitals" file for use by subsequent jobs, and to produce a file in the com/ directory called storm1.conf that summarizes the entire experiment configuration. The storm1.conf file will be read by the python scripts in the scripts/ directory to implement job-specific settings during subsequent steps in the workflow. The launcher also outputs a file called holdvars.conf that is used by the ecFlow workflow manager in operations, but is not used by Rocoto.
+The role of the launcher is to set up the initial directory structure for the experiment, parse the tropical cyclone position, intensity, and size from the "tcvitals" file for use by subsequent jobs, and to produce a file in the com/ directory called storm1.conf that summarizes the entire experiment configuration. The storm1.conf file will be read by the scripts in the scripts/ directory to implement job-specific settings during subsequent steps in the workflow. The launcher also produces an XML file that is used by the Rocoto or ecFlow workflow managers to advance the workflow.
 
 ## Logging in
 To log onto Hera, type:  
-`ssh Firstname.Lastname@hera-rsa.princeton.rdhpcs.noaa.gov`,  
-where Firstname.Lastname is your username on Hera.
+`ssh Firstname.Lastname@hera-rsa.boulder.rdhpcs.noaa.gov`,  
+where Firstname.Lastname is your username on Hera. If using a RSA token, you should enter your four-digit PIN followed by the passcode on your token when prompted.
 
 ## Obtaining the code
 The code for this exercise has been precompiled on Hera. Regardless of whether CROW is used in HAFS, there is no connection between the HAFS build and the user-specified configuration. For example, setting run_ocean=no in parm/hafs_basic.conf will not change whether the Princeton Ocean Model (POM) is compiled. Therefore, it is not necessary to go through the process of building the code for the purposes of this review. 
 
-Copy the precompiled code to a directory in which you have write permission. It is likely too large to place in your home/ directory, so putting it in your project space on one of the scratch filesystems is best.
+Copy the precompiled code to a directory in which you have write permission. It is too large to place in your home/ directory, so you'll need to put it in your project space on one of the scratch filesystems.
 
 ```
 cd /directory/with/write/permission/  
@@ -52,9 +52,9 @@ CDSAVE=/scratch1/NCEPDEV/{disk_project}/save/{ENV[USER]}
 CDSCRUB=/scratch1/NCEPDEV/{disk_project}/scrub/{ENV[USER]}
 ```
 
-For disk projects not under the NCEPDEV/ portfolio, the noscrub/ and scrub/ directories should follow the {ENV[USER]} directory in the CDNOSCRUB and CDSCRUB paths, respectively. In addition, you should remove the save/ directory from the CDSAVE path entirely.
+For disk projects not under the NCEPDEV/ portfolio, the noscrub/ and scrub/ directories should follow the {ENV[USER]}/ directory in the CDNOSCRUB and CDSCRUB paths, respectively. In addition, you should remove the save/ directory from the CDSAVE path entirely.
 
-There are several other *.conf files in the parm/ directory that describe detailed aspects of the experiment configuration, such as hafs_basic.conf and hafs.conf, but it is not necessary to modify those files in this exercise.
+There are several other *.conf files in the parm/ directory, such as hafs_basic.conf and hafs.conf, which describe detailed aspects of the experiment configuration, but it is not necessary to modify those files in this exercise.
 
 Next, enter the rocoto directory:  
 `cd ../rocoto`  
@@ -67,9 +67,9 @@ CASE_ROOT=HISTORY
 ROCOTOhafs=/directory/with/write/permission/HAFS_noCROW/rocoto  
 ```  
 
-Save your work and exit the script.  
+The settings in hafs_crow_review.sh define the location of the rocoto directory (/directory/with/write/permission/HAFS_noCROW/rocoto), the cycle you wish to run (2019091600), the storm (09L), and that this is a retrospective run (HISTORY). The settings are passed as arguments to the run_hafs.py script in the rocoto/ directory. The run_hafs.py script combines the arguments with the settings in the UNIX-style configuration files in the parm/ directory, and uses them to populate the template XML in the rocoto/ directory called hafs_workflow.xml.in. The result will be a new XML file, hafs-HAFS_noCROW-09L-2019091600.xml, which the workflow manager (in this case Rocoto) uses to submit jobs to the batch system to advance the workflow.  
 
-The settings in hafs_crow_review.sh define the location of the rocoto directory (/directory/with/write/permission/HAFS_noCROW/rocoto), the cycle you wish to run (2019091600), the storm (09L), and that this is a retrospective run (HISTORY). The settings are passed as arguments to the run_hafs.py script in the rocoto/ directory. The run_hafs.py script combines the arguments with the settings in the UNIX-style configuration files in the parm/ directory, and uses them to populate the template XML in the rocoto/ directory called hafs_workflow.xml.in. The result will be a new XML file, hafs-HAFS_noCROW-09L-2019091600.xml, which the workflow manager (in this case Rocoto) uses to submit jobs to the batch system to advance the workflow.
+Save your work and exit the script.
 
 ## Running the HAFS launcher
 Load the Rocoto workflow manager:
@@ -86,13 +86,13 @@ In the CDSCRUB directory that you defined in parm/system.conf, you'll see a tree
 
 A majority of the output consists of the environment settings on the compute node that ran the job, which can be useful for troubleshooting environment problems. In general, the run environment consists of a combination of settings from your startup file (e.g., ~/.cshrc or ~/.bashrc), settings you enter on the command line, environment variables set by the HAFS scripting system (e.g., ush/hafs/launcher.py), and environment variables set by the ush/rocoto_pre_job.sh script that runs before each job in the workflow. The purpose of the rocoto_pre_job.sh script is to establish and maintain a consistent environment through the duration of the workflow execution. It contains logic to auto-detect whether the code is running on a RDHPCS machine like Jet or Hera or a generic Linux machine so that it can enforce some machine-specific settings.
 
-The remainder of the log file consists of output from setting up the directory structure and experiment configuration specified in parm/*.conf and from parsing the "tcvitals" file to find the record associated with this cycle of this storm (i.e., 2019091600 09L). The final vitals record for this experiment is written to the tmpvit file in the same directory as hafs_launch.log.
+The remainder of the log file contains output from setting up the directory structure and experiment configuration specified in parm/*.conf and from parsing the "tcvitals" file to find the record associated with this cycle of this storm (i.e., 2019091600 09L). The final vitals record for this experiment is written to the tmpvit file in the same directory as hafs_launch.log.
 
 ### storm1.conf file
 
-The storm1.conf file is a master configuration file that is written by the launcher to ${CDSCRUB}/HAFS_noCROW/com/2019091600/09L. You can think of the storm1.conf file as a concatenation of four configuration files from the parm/ directory: system.conf, hafs_basic.conf, hafs.conf, and hafs_input.conf. Any settings passed to the run_hafs.py script in the rocoto/hafs_crow_review.sh will take precedence over the settings in the configuration files. The scripts under ush/ read from the storm1.conf file, rather than referring back to the individual configuration files under parm/.
+The storm1.conf file is a master configuration file that is written by the launcher to ${CDSCRUB}/HAFS_noCROW/com/2019091600/09L. You can think of the storm1.conf file as a concatenation of four configuration files from the parm/ directory: system.conf, hafs_basic.conf, hafs.conf, and hafs_input.conf. Any settings in rocoto/hafs_crow_review.sh passed to the run_hafs.py script will take precedence over the settings in the configuration files. The scripts under ush/ read from the storm1.conf file, rather than referring back to the individual configuration files under parm/.
 
-Open the storm1.conf file in a text editor. The file contains settings pertaining to the directory structure, experiment configuration, and even component-level namelists. One example of a component-level namelist is the [forecast] section, which is used by the scripts to prepare the input.nml file that contains the namelist for the UFS atmosphere.
+Open the storm1.conf file in a text editor. The file contains settings pertaining to the directory structure, experiment configuration, and even component-level namelists. One example of a component-level namelist is the [forecast] section, which is used by the scripts to prepare the input.nml file that contains the namelist for the UFS atmosphere model.
 
 ### Experiment XML file
 
@@ -129,4 +129,4 @@ Variables without a prefix are taken from the local scope, so "env" will look fo
 
 Save your changes to system.yaml and change directories to ../rocoto. Repeat the process of defining the experiment by editing the hafs_crow_review.sh script, which is similar in content to the script in the previous exercise. Then save the script and run it.  
 
-The same exercises to view the output from the launch job can now be repeated. The storm1.conf file is now called storm1.yaml, and its formatting is more complex due to the use of CROW string expansion (e.g., !uexpand) and other commands. The other outputs are substantially similar.
+The same exercises to review the output from the launch job can now be repeated. The storm1.conf file is now called storm1.yaml, and its formatting is more complex due to the use of CROW string expansion (e.g., !uexpand) and other commands. The other outputs are substantially similar.
