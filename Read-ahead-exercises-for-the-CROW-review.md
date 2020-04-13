@@ -54,7 +54,16 @@ CDSAVE=/scratch1/NCEPDEV/{disk_project}/save/{ENV[USER]}
 CDSCRUB=/scratch1/NCEPDEV/{disk_project}/scrub/{ENV[USER]}
 ```
 
-For disk projects not under the NCEPDEV/ portfolio, the noscrub/ and scrub/ directories should follow the {ENV[USER]}/ directory in the CDNOSCRUB and CDSCRUB paths, respectively. In addition, you should remove the save/ directory from the CDSAVE path entirely.
+For disk projects not under the NCEPDEV/ portfolio, the noscrub/ and scrub/ directories should follow the {ENV[USER]}/ directory in the CDNOSCRUB and CDSCRUB paths, respectively. In addition, you should remove the save/ directory from the CDSAVE path entirely. For example, if you have a disk project under the BMC/ portfolio:
+
+```
+## Non-scrubbed directory for track files, etc.  Make sure you edit this.
+CDNOSCRUB=/scratch1/BMC/{disk_project}/{ENV[USER]}/noscrub/hafstrak
+## Save directory.  Make sure you edit this.
+CDSAVE=/scratch1/BMC/{disk_project}/{ENV[USER]}
+## Scrubbed directory for large work files.  Make sure you edit this.
+CDSCRUB=/scratch1/BMC/{disk_project}/{ENV[USER]}/scrub
+```
 
 There are several other *.conf files in the parm/ directory, such as hafs_basic.conf and hafs.conf, which describe detailed aspects of the experiment configuration, but it is not necessary to modify those files in this exercise.
 
