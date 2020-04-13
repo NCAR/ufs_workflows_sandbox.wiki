@@ -130,6 +130,7 @@ Now, similar to the previous exercise, enter the parm/ directory and copy the sy
 ```
 cd parm/  
 cp -p system.yaml.hera system.yaml  
+```
 
 Next, open system.yaml and set your disk/CPU project and define a directory structure for the experiment for which you have write permission. Notice that the format of this file is markedly different from the previous exercise. It is written in CROW-YAML, rather than INI format. As an example, consider the CDNOSCRUB, CDSAVE, and CDSCRUB entries for a disk project in the NCEPDEV/ portfolio:  
 
