@@ -80,7 +80,11 @@ Load the Rocoto workflow manager:
 Run the script:  
 `./hafs_crow_review.sh`  
 
-You will see a number of configuration settings and other output printed to the screen once the run_hafs.py script is called. Some of this output is a result of "sanity checks" that the run_hafs.py script performs to make sure that the directory structure you specified in parm/system.conf is valid and that a "tcvitals" record exists for the storm and cycle that you specified in hafs_crow_review.sh. After the run_hafs.py script exits, the launch job is submitted to the batch node. It should only take a minute or two for this job to complete. To check the status of your job, type:
+You will see a number of configuration settings and other output printed to the screen once the run_hafs.py script is called. Some of this output is a result of "sanity checks" that the run_hafs.py script performs to make sure that the directory structure you specified in parm/system.conf is valid and that a "tcvitals" record exists for the storm and cycle that you specified in hafs_crow_review.sh.  
+
+If the script runs successfully, you will see "INFO: Success. Rejoice: hurrah!" reported near the end of the output. You can safely ignore the "cannot find executable" messages that are printed about halfway through the output. These messages are the result of the scripts trying to figure out which MPI implementation is available on the host machine. If the script exits with "CRITICAL:  Sanity check failed," this most likely indicates a problem with the directory structure that you specified in parm/system.conf. Refer to the output message for specific details. You can make changes to parm/system.conf and then attempt to rerun the hafs_crow_review.sh script.  
+
+Once the run_hafs.py script exits successfully, the launch job is submitted to the batch node. It should only take a minute or two for this job to complete. To check the status of your job, type:
 
 `squeue -u Firstname.Lastname`, where Firstname.Lastname is your username on Hera.  
 
