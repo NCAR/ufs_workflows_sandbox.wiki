@@ -125,7 +125,7 @@ cp -rp /scratch1/BMC/dtc-hwrf/Evan.Kalina/HAFS_CROW .
 cd HAFS_CROW  
 ```
 
-In the CROW-driven HAFS, the template for Hera is called system.yaml.hera, and it should be copied to a file called system.yaml:  
+In the CROW-driven HAFS, the template for Hera in the parm/ directory is called system.yaml.hera, and it should be copied to a file called system.yaml:  
 
 ```
 cd parm/  
