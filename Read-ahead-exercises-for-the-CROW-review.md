@@ -21,12 +21,12 @@ To log onto Hera with a RSA token, type:
 `ssh -Y Firstname.Lastname@hera-rsa.boulder.rdhpcs.noaa.gov`,  
 where Firstname.Lastname is your username on Hera. You should enter your four-digit PIN followed by the passcode displayed on your RSA token when prompted.  
 
-If you need to use your CAC to log onto Hera or have any difficulties with using your token to log in, please [consult the instructions at this link](https://rdhpcs-common-docs.rdhpcs.noaa.gov/wiki/index.php/Logging_in). If you still have questions, please email rdhpcs.hera.help@noaa.gov to open a help ticket.  
+If you need to use your CAC to log onto Hera or have any difficulties with using your token to log in, first [consult the instructions at this link](https://rdhpcs-common-docs.rdhpcs.noaa.gov/wiki/index.php/Logging_in). If you still have questions, please email rdhpcs.hera.help@noaa.gov to open a help ticket.  
 
 ## Obtaining the code
 The code for this exercise has been precompiled on Hera. Regardless of whether CROW is used in HAFS, there is no connection between the HAFS build and the user-specified configuration. For example, setting run_ocean=no in parm/hafs_basic.conf will not change whether the Princeton Ocean Model (POM) is compiled. Therefore, it is not necessary to go through the process of building the code for the purposes of this review. 
 
-Copy the precompiled code to a directory in which you have write permission. It is too large to place in your home/ directory, so you'll need to put it in your project space on one of the scratch filesystems.
+Copy the precompiled code to a directory for which you have write permission. It is too large to place in your home/ directory, so you'll need to put it in your project space on one of the scratch filesystems.
 
 ```
 cd /directory/with/write/permission/  
@@ -80,7 +80,11 @@ Load the Rocoto workflow manager:
 Run the script:  
 `./hafs_crow_review.sh`  
 
-You will see a number of configuration settings and other output printed to the screen once the run_hafs.py script is called. Some of this output is a result of "sanity checks" that the run_hafs.py script performs to make sure that the directory structure you specified in parm/system.conf is valid and that a "tcvitals" record exists for the storm and cycle that you specified in hafs_crow_review.sh. After the run_hafs.py script exits, the launch job is submitted to the batch node. It should only take a minute or two for this job to complete.
+You will see a number of configuration settings and other output printed to the screen once the run_hafs.py script is called. Some of this output is a result of "sanity checks" that the run_hafs.py script performs to make sure that the directory structure you specified in parm/system.conf is valid and that a "tcvitals" record exists for the storm and cycle that you specified in hafs_crow_review.sh. After the run_hafs.py script exits, the launch job is submitted to the batch node. It should only take a minute or two for this job to complete. To check the status of your job, type:
+
+`squeue -u Firstname.Lastname`, where Firstname.Lastname is your username on Hera.  
+
+The job will be listed as "PENDING" while it is in the queue, "RUNNING" while it is running, and will disappear from the queue once it completes.
 
 ## Examine the output
 ### Log file output from the launch job
@@ -92,7 +96,7 @@ The remainder of the log file contains output from setting up the directory stru
 
 ### storm1.conf file
 
-The storm1.conf file is a master configuration file that is written by the launcher to ${CDSCRUB}/HAFS_noCROW/com/2019091600/09L. You can think of the storm1.conf file as a concatenation of four configuration files from the parm/ directory: system.conf, hafs_basic.conf, hafs.conf, and hafs_input.conf. Any settings in rocoto/hafs_crow_review.sh passed to the run_hafs.py script will take precedence over the settings in the configuration files. The scripts under ush/ read from the storm1.conf file, rather than referring back to the individual configuration files under parm/.
+The storm1.conf file is a master configuration file that is written by the launcher to ${CDSCRUB}/HAFS_noCROW/com/2019091600/09L. You can think of the default configuration of the storm1.conf file as a concatenation of four configuration files from the parm/ directory: system.conf, hafs_basic.conf, hafs.conf, and hafs_input.conf. Note that the configuration information in those files can be overwritten by the user by providing additional customized *.conf files or command-line options to run_hafs.py in rocoto/hafs_crow_review.sh before running the launcher. Regardless of whether the user modifies the configuration, the scripts under ush/ read from the storm1.conf file, rather than referring back to the individual configuration files under parm/.
 
 Open the storm1.conf file in a text editor. The file contains settings pertaining to the directory structure, experiment configuration, and even component-level namelists. One example of a component-level namelist is the [forecast] section, which is used by the scripts to prepare the input.nml file that contains the namelist for the UFS atmosphere model.
 
