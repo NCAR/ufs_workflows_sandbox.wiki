@@ -41,7 +41,7 @@ First, enter the parm directory:
 Copy the Hera system configuration file template to a file called system.conf, which will be read by the HAFS launcher to define the properties of the system that HAFS is being run on and its directory structure:  
 `cp -p system.conf.hera system.conf`
 
-Open system.conf in a text editor. In the [config] section of the file, set disk_project and cpu_account to a project that you can use to write to disk and to submit jobs to the batch system. You do not need to change the tape project, since we are only running the launcher.
+Open system.conf in a text editor. In the [config] section of the file, set disk_project and cpu_account to a project that you can use to write to disk and to submit jobs to the batch system. You do not need to change the tape project, since we are only running the launcher. If you are unsure of what disk projects you belong to, type "saccount_params" at the command line ([saccount_params documentation](https://rdhpcs-common-docs.rdhpcs.noaa.gov/wiki/index.php/Getting_Information_About_Your_Projects_-_SLURM#Get_Current_Disk_quota.2Fusage.2C_Priority_.28LevelFS.29.2C_30-day_Allocation.2C_and_last_30-day_Usage_information)).
 
 Next, edit the CDNOSCRUB, CDSAVE, and CDSCRUB entries in the [dir] section, and set them to paths that contain your disk project. For example, if the disk project you specified in the [config] section is located in /scratch1/NCEPDEV/, you would modify the paths to read:
 
