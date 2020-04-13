@@ -125,7 +125,7 @@ cp -rp /scratch1/BMC/dtc-hwrf/Evan.Kalina/HAFS_CROW .
 cd HAFS_CROW  
 ```
 
-Now, similar to the previous exercise, enter the parm/ directory and copy the system configuration template to a new file. In the CROW-driven HAFS, the template for Hera is called system.yaml.hera, and it should be copied to a file called system.yaml.  
+In the CROW-driven HAFS, the template for Hera is called system.yaml.hera, and it should be copied to a file called system.yaml:  
 
 ```
 cd parm/  
@@ -140,7 +140,7 @@ CDSAVE: !uexpand "/scratch1/NCEPDEV/{all.disk_project}/save/{tools.env('USER')}"
 CDSCRUB: !uexpand "/scratch1/NCEPDEV/{all.disk_project}/scrub/{tools.env('USER')}"  
 ```
 
-The "Key: Value" statements are typical of all YAML configuration files. However, the !uexpand command is unique to the implementation of YAML in CROW. The family of !expand commands performs string expansion. A !uexpand expands the string but does not cache the result. That way, if you change any variables and access the !uexpand again, it will recalculate based on the new values.  
+The "Key: Value" statements are typical of all YAML configuration files. However, the !uexpand command is unique to the implementation of YAML in CROW. The family of !expand commands performs string expansion. A !uexpand expands the string but does not cache the result in memory. That way, if you change any variables and access the !uexpand again, it will recalculate based on the new values. If you wanted to cache the result in memory, you would use !expand instead of !uexpand.  
 
 Variables without a prefix are taken from the local scope, so "env" will look for an "env" variable in the local scope. The "tools" and "all" are special global variables. The "tools" symbol refers to crow.config.tools.CONFIG_TOOLS. There, the getenv function accesses os.environ and returns the variable. The "all" symbol searches several scopes for a variable, including the "config," "dir," "exe," "cyc," "task," and "more" sections of the YAML configuration files.  
 
