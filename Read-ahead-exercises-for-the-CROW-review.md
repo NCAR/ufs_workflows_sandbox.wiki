@@ -154,6 +154,9 @@ ROCOTOhafs=/directory/with/write/permission/HAFS_CROW/rocoto
 ```  
 
 Then save the script and run it:  
-`./hafs_crow_review.sh`  
+```
+module load rocoto/1.3.1  
+./hafs_crow_review.sh  
+```
 
 The same exercises to review the output from the launch job can now be repeated. The storm1.conf file is now called storm1.yaml, and its formatting is more complex due to the use of CROW string expansion (e.g., !uexpand) and other commands. The other outputs are substantially similar.
