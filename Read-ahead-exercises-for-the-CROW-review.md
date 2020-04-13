@@ -17,9 +17,11 @@ In this exercise, we will be running the HAFS launcher, which is the first job t
 The role of the launcher is to set up the initial directory structure for the experiment, parse the tropical cyclone position, intensity, and size from the "tcvitals" file for use by subsequent jobs, and to produce a file in the com/ directory called storm1.conf that summarizes the entire experiment configuration. The storm1.conf file will be read by the scripts in the scripts/ directory to implement job-specific settings during subsequent steps in the workflow. The launcher also produces an XML file that is used by the Rocoto or ecFlow workflow managers to advance the workflow.
 
 ## Logging in
-To log onto Hera, type:  
-`ssh Firstname.Lastname@hera-rsa.boulder.rdhpcs.noaa.gov`,  
-where Firstname.Lastname is your username on Hera. If using a RSA token, you should enter your four-digit PIN followed by the passcode on your token when prompted.
+To log onto Hera with a RSA token, type:  
+`ssh -Y Firstname.Lastname@hera-rsa.boulder.rdhpcs.noaa.gov`,  
+where Firstname.Lastname is your username on Hera. You should enter your four-digit PIN followed by the passcode displayed on your RSA token when prompted.  
+
+If you need to use your CAC to log onto Hera or have any difficulties with using your token to log in, please [consult the instructions at this link](https://rdhpcs-common-docs.rdhpcs.noaa.gov/wiki/index.php/Logging_in). If you still have questions, please email rdhpcs.hera.help@noaa.gov to open a help ticket.  
 
 ## Obtaining the code
 The code for this exercise has been precompiled on Hera. Regardless of whether CROW is used in HAFS, there is no connection between the HAFS build and the user-specified configuration. For example, setting run_ocean=no in parm/hafs_basic.conf will not change whether the Princeton Ocean Model (POM) is compiled. Therefore, it is not necessary to go through the process of building the code for the purposes of this review. 
