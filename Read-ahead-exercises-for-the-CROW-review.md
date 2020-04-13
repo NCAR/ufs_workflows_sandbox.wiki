@@ -127,16 +127,32 @@ cd HAFS_CROW
 
 Now, similar to the previous exercise, enter the parm/ directory and copy the system configuration template to a new file. In the CROW-driven HAFS, the template for Hera is called system.yaml.hera, and it should be copied to a file called system.yaml.  
 
-Next, open system.yaml and set your disk/CPU project and define a directory structure for the experiment for which you have write permission. Notice that the format of this file is markedly different from the previous exercise. It is written in CROW-YAML, rather than INI format. As an example, consider the CDNOSCRUB entry:  
+```
+cd parm/  
+cp -p system.yaml.hera system.yaml  
+
+Next, open system.yaml and set your disk/CPU project and define a directory structure for the experiment for which you have write permission. Notice that the format of this file is markedly different from the previous exercise. It is written in CROW-YAML, rather than INI format. As an example, consider the CDNOSCRUB, CDSAVE, and CDSCRUB entries for a disk project in the NCEPDEV/ portfolio:  
 
 ```
-CDNOSCRUB: !uexpand "/scratch1/NCEPDEV/{all.disk_project}/noscrub/{tools.env('USER')}/hafstrak"   
+CDNOSCRUB: !uexpand "/scratch1/NCEPDEV/{all.disk_project}/noscrub/{tools.env('USER')}/hafstrak"
+CDSAVE: !uexpand "/scratch1/NCEPDEV/{all.disk_project}/save/{tools.env('USER')}"
+CDSCRUB: !uexpand "/scratch1/NCEPDEV/{all.disk_project}/scrub/{tools.env('USER')}"  
 ```
 
-The "Key: Value" statement is typical of all YAML configuration files. However, the !uexpand command is unique to the implementation of YAML in CROW. The family of !expand commands performs string expansion. A !uexpand expands the string but does not cache the result. That way, if you change any variables and access the !uexpand again, it will recalculate based on the new values.  
+The "Key: Value" statements are typical of all YAML configuration files. However, the !uexpand command is unique to the implementation of YAML in CROW. The family of !expand commands performs string expansion. A !uexpand expands the string but does not cache the result. That way, if you change any variables and access the !uexpand again, it will recalculate based on the new values.  
 
 Variables without a prefix are taken from the local scope, so "env" will look for an "env" variable in the local scope. The "tools" and "all" are special global variables. The "tools" symbol refers to crow.config.tools.CONFIG_TOOLS. There, the getenv function accesses os.environ and returns the variable. The "all" symbol searches several scopes for a variable, including the "config," "dir," "exe," "cyc," "task," and "more" sections of the YAML configuration files.  
 
-Save your changes to system.yaml and change directories to ../rocoto. Repeat the process of defining the experiment by editing the hafs_crow_review.sh script, which is similar in content to the script in the previous exercise. Then save the script and run it.  
+Save your changes to system.yaml and change directories to ../rocoto. Repeat the process of defining the experiment by editing the hafs_crow_review.sh script, which is similar in content to the script in the previous exercise:  
+
+``` 
+YMDH=2019091600  
+STID=09L  
+CASE_ROOT=HISTORY 
+ROCOTOhafs=/directory/with/write/permission/HAFS_CROW/rocoto  
+```  
+
+Then save the script and run it:  
+`./hafs_crow_review.sh`  
 
 The same exercises to review the output from the launch job can now be repeated. The storm1.conf file is now called storm1.yaml, and its formatting is more complex due to the use of CROW string expansion (e.g., !uexpand) and other commands. The other outputs are substantially similar.
