@@ -153,7 +153,7 @@ CASE_ROOT=HISTORY
 ROCOTOhafs=/directory/with/write/permission/HAFS_CROW/rocoto  
 ```  
 
-Then save the script and run it:  
+Then save the script, load the rocoto module if you haven't already, and run the script:  
 ```
 module load rocoto/1.3.1  
 ./hafs_crow_review.sh  
